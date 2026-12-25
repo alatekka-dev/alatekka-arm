@@ -6,16 +6,21 @@
 <title data-en="ALATEKKA ARM: a robot arm that sees and grips | Alatekka">ALATEKKA ARM: ذراع روبوت ترى وتمسك | على تكّة</title>
 <meta name="description" content="تصميم ومحاكاة ذراع روبوت بخمسة محاور تُطبع ثلاثياً. حرّكها بنفسك من المتصفح، وشاهد كيف تُجمّع وتلتقط الأشياء." data-en="Design and simulation of a 3D-printable five-axis robot arm. Move it yourself in the browser and watch how it goes together and picks things up.">
 <link rel="canonical" href="https://alatekka.com/alatekka-arm">
+<link rel="alternate" hreflang="ar" href="https://alatekka.com/alatekka-arm">
+<link rel="alternate" hreflang="en" href="https://alatekka.com/en/alatekka-arm">
+<link rel="alternate" hreflang="x-default" href="https://alatekka.com/alatekka-arm">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="على تكّة — Alatekka">
 <meta property="og:locale" content="ar_SA" data-en="en_US">
-<meta property="og:url" content="https://alatekka.com/alatekka-arm">
+<meta property="og:url" content="https://alatekka.com/alatekka-arm" data-en="https://alatekka.com/en/alatekka-arm">
 <meta property="og:title" content="ALATEKKA ARM: ذراع روبوت ترى وتمسك | على تكّة" data-en="ALATEKKA ARM: a robot arm that sees and grips | Alatekka">
 <meta property="og:description" content="تصميم ومحاكاة ذراع روبوت بخمسة محاور تُطبع ثلاثياً. حرّكها بنفسك من المتصفح، وشاهد كيف تُجمّع وتلتقط الأشياء." data-en="Design and simulation of a 3D-printable five-axis robot arm. Move it yourself in the browser and watch how it goes together and picks things up.">
 <meta property="og:image" content="https://alatekka.com/alatekka-arm/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ALATEKKA ARM: ذراع روبوت ترى وتمسك | على تكّة" data-en="ALATEKKA ARM: a robot arm that sees and grips | Alatekka">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://alatekka.com/alatekka-arm#webpage","url":"https://alatekka.com/alatekka-arm","name":"ALATEKKA ARM: ذراع روبوت ترى وتمسك | على تكّة","description":"تصميم ومحاكاة ذراع روبوت بخمسة محاور تُطبع ثلاثياً. حرّكها بنفسك من المتصفح، وشاهد كيف تُجمّع وتلتقط الأشياء.","inLanguage":"ar","isPartOf":{"@id":"https://alatekka.com/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://alatekka.com/alatekka-arm/og.jpg","width":1200,"height":630},"breadcrumb":{"@id":"https://alatekka.com/alatekka-arm#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://alatekka.com/alatekka-arm#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"على تكّة","item":"https://alatekka.com/"},{"@type":"ListItem","position":2,"name":"المشاريع","item":"https://alatekka.com/projects"},{"@type":"ListItem","position":3,"name":"ALATEKKA ARM","item":"https://alatekka.com/alatekka-arm"}]}]}</script>
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0a0d14">
 <link rel="stylesheet" href="fonts/fonts.css">
@@ -100,7 +105,7 @@
 <header id="hdr" data-active="projects" data-msg="مرحباً، عندي استفسار عن ALATEKKA ARM" data-msg-en="Hi, I have a question about ALATEKKA ARM"></header>
 <main>
 <div class="x-hero" id="hero">
-  <canvas id="heroCv" aria-hidden="true" data-model="alatekka-arm/arm.bin?v=3"></canvas>
+  <canvas id="heroCv" aria-hidden="true" data-model="alatekka-arm/arm.bin?v=4"></canvas>
   <div class="wrap x-in">
     <div class="x-crumb"><a href="/projects" data-en="Projects">المشاريع</a> / <span>ALATEKKA ARM</span></div>
     <div class="x-copy">
@@ -121,7 +126,7 @@
 <section class="x" id="try"><div class="wrap">
   <h2 data-en="Move the arm yourself">حرّك الذراع بنفسك</h2>
   <p class="x-hint" data-en="Drag any joint. If a move would hit the table or the arm itself, it stops first, using the same calculation written in its firmware.">اسحب أي مفصل. إذا كانت الحركة ستصدم الطاولة أو جسم الذراع فستتوقف قبلها، بنفس الحساب المكتوب في برنامجها.</p>
-  <div id="tryBox" data-model="alatekka-arm/arm.bin?v=3">
+  <div id="tryBox" data-model="alatekka-arm/arm.bin?v=4">
     <div id="tryView"><canvas id="tryCv" tabindex="0" role="img" aria-label="مجسم الذراع ثلاثي الأبعاد. استعمل الأسهم لتدوير المشهد"></canvas><p id="tryMsg" role="status" aria-live="polite"></p></div>
     <div id="tryPanel">
       <div class="poses">
@@ -143,10 +148,10 @@
   <h2 data-en="From the printer to the arm">من الطابعة إلى الذراع</h2>
   <p class="x-hint" data-en="Every scene here is drawn from the design files themselves.">كل مشهد هنا مرسوم من ملفات التصميم نفسها.</p>
   <div class="clips">
-    <figure class="clip w6"><video src="alatekka-arm/build.mp4" poster="alatekka-arm/build.jpg" muted loop playsinline preload="none" width="1280" height="720" aria-label="التجميع"></video><figcaption><b data-en="Assembly">التجميع</b><span data-en="From the base to the gripper, part by part.">من القاعدة إلى القابض، قطعة بعد قطعة.</span></figcaption></figure>
-    <figure class="clip "><video src="alatekka-arm/print.mp4" poster="alatekka-arm/print.jpg" muted loop playsinline preload="none" width="1280" height="720" aria-label="الطباعة"></video><figcaption><b data-en="Printing">الطباعة</b><span data-en="13 print plates and about 2.4 kg of PETG.">13 لوحة طباعة، ونحو 2.4 كجم من PETG.</span></figcaption></figure>
-    <figure class="clip "><video src="alatekka-arm/gearbox.mp4" poster="alatekka-arm/gearbox.jpg" muted loop playsinline preload="none" width="1280" height="720" aria-label="علبة التروس"></video><figcaption><b data-en="The gearbox">علبة التروس</b><span data-en="Printed cycloidal gears slow the motor 39 times in the big joints and 19 times in the wrist.">تروس سيكلويدية مطبوعة تبطئ المحرك 39 مرة في المفاصل الكبيرة، و19 مرة في المعصم.</span></figcaption></figure>
-    <figure class="clip "><video src="alatekka-arm/apart.mp4" poster="alatekka-arm/apart.jpg" muted loop playsinline preload="none" width="1280" height="720" aria-label="التفكيك"></video><figcaption><b data-en="Taken apart">التفكيك</b><span data-en="The parts in their places, from base to fingers.">القطع في أماكنها، من القاعدة إلى الأصابع.</span></figcaption></figure>
+    <figure class="clip w6"><video src="/media/arm-build.mp4?v=4" poster="alatekka-arm/build.jpg?v=4" muted loop playsinline preload="none" width="1280" height="720" aria-label="التجميع"></video><figcaption><b data-en="Assembly">التجميع</b><span data-en="From the base to the gripper, part by part.">من القاعدة إلى القابض، قطعة بعد قطعة.</span></figcaption></figure>
+    <figure class="clip "><video src="/media/arm-print.mp4?v=4" poster="alatekka-arm/print.jpg?v=4" muted loop playsinline preload="none" width="1280" height="720" aria-label="الطباعة"></video><figcaption><b data-en="Printing">الطباعة</b><span data-en="13 print plates and about 2.4 kg of PETG.">13 لوحة طباعة، ونحو 2.4 كجم من PETG.</span></figcaption></figure>
+    <figure class="clip "><video src="/media/arm-gearbox.mp4?v=4" poster="alatekka-arm/gearbox.jpg?v=4" muted loop playsinline preload="none" width="1280" height="720" aria-label="علبة التروس"></video><figcaption><b data-en="The gearbox">علبة التروس</b><span data-en="Printed cycloidal gears slow the motor 39 times in the big joints and 19 times in the wrist.">تروس سيكلويدية مطبوعة تبطئ المحرك 39 مرة في المفاصل الكبيرة، و19 مرة في المعصم.</span></figcaption></figure>
+    <figure class="clip "><video src="/media/arm-apart.mp4?v=4" poster="alatekka-arm/apart.jpg?v=4" muted loop playsinline preload="none" width="1280" height="720" aria-label="التفكيك"></video><figcaption><b data-en="Taken apart">التفكيك</b><span data-en="The parts in their places, from base to fingers.">القطع في أماكنها، من القاعدة إلى الأصابع.</span></figcaption></figure>
   </div>
 </div></section>
 
@@ -154,10 +159,10 @@
   <h2 data-en="It sees, then it grips">ترى ثم تمسك</h2>
   <p class="x-hint" data-en="A phone above the table locates objects and follows your hand, and the arm takes its orders from it.">هاتف فوق الطاولة يحدد مكان الأشياء ويتابع حركة اليد، ثم تأخذ الذراع أوامرها منه.</p>
   <div class="clips">
-    <figure class="clip w6"><video src="alatekka-arm/vision.mp4" poster="alatekka-arm/vision.jpg" muted loop playsinline preload="none" width="1280" height="720" aria-label="الكاميرا تتابع اليد"></video><figcaption><b data-en="The camera follows your hand">الكاميرا تتابع اليد</b><span data-en="An illustration of how it works.">مشهد توضيحي لفكرة العمل.</span></figcaption></figure>
-    <figure class="clip "><video src="alatekka-arm/tower.mp4" poster="alatekka-arm/tower.jpg" muted loop playsinline preload="none" width="1280" height="720" aria-label="بناء برج"></video><figcaption><b data-en="Building a tower">بناء برج</b><span data-en="It picks up the pieces and stacks them.">تلتقط القطع وتضع بعضها فوق بعض.</span></figcaption></figure>
-    <figure class="clip "><video src="alatekka-arm/grip.mp4" poster="alatekka-arm/grip.jpg" muted loop playsinline preload="none" width="1280" height="720" aria-label="القابض"></video><figcaption><b data-en="The gripper">القابض</b><span data-en="Two soft pads and an opening of up to 84 mm.">وسادتان لينتان، وفتحة تصل إلى 84 مم.</span></figcaption></figure>
-    <figure class="clip "><video src="alatekka-arm/selfcal.mp4" poster="alatekka-arm/selfcal.jpg" muted loop playsinline preload="none" width="1280" height="720" aria-label="المعايرة الذاتية"></video><figcaption><b data-en="Self-calibration">المعايرة الذاتية</b><span data-en="A sensor behind each joint motor tells the arm its angles.">حساس خلف محرك كل مفصل يعرّف الذراع بزواياها.</span></figcaption></figure>
+    <figure class="clip w6"><video src="/media/arm-vision.mp4?v=4" poster="alatekka-arm/vision.jpg?v=4" muted loop playsinline preload="none" width="1280" height="720" aria-label="الكاميرا تتابع اليد"></video><figcaption><b data-en="The camera follows your hand">الكاميرا تتابع اليد</b><span data-en="An illustration of how it works.">مشهد توضيحي لفكرة العمل.</span></figcaption></figure>
+    <figure class="clip "><video src="/media/arm-tower.mp4?v=4" poster="alatekka-arm/tower.jpg?v=4" muted loop playsinline preload="none" width="1280" height="720" aria-label="بناء برج"></video><figcaption><b data-en="Building a tower">بناء برج</b><span data-en="It picks up the pieces and stacks them.">تلتقط القطع وتضع بعضها فوق بعض.</span></figcaption></figure>
+    <figure class="clip "><video src="/media/arm-grip.mp4?v=4" poster="alatekka-arm/grip.jpg?v=4" muted loop playsinline preload="none" width="1280" height="720" aria-label="القابض"></video><figcaption><b data-en="The gripper">القابض</b><span data-en="Two soft pads and an opening of up to 84 mm.">وسادتان لينتان، وفتحة تصل إلى 84 مم.</span></figcaption></figure>
+    <figure class="clip "><video src="/media/arm-selfcal.mp4?v=4" poster="alatekka-arm/selfcal.jpg?v=4" muted loop playsinline preload="none" width="1280" height="720" aria-label="المعايرة الذاتية"></video><figcaption><b data-en="Self-calibration">المعايرة الذاتية</b><span data-en="A sensor behind each joint motor tells the arm its angles.">حساس خلف محرك كل مفصل يعرّف الذراع بزواياها.</span></figcaption></figure>
   </div>
 </div></section>
 
@@ -212,12 +217,12 @@ var GITHUB_URL = 'https://github.com/alatekka-dev/alatekka-arm';
  var io=new IntersectionObserver(function(l){l.forEach(function(e){if(e.isIntersecting){var p=e.target.play();if(p)p.catch(function(){e.target.controls=true;});}else e.target.pause();});},{threshold:.35});v.forEach(function(x){io.observe(x);});})();
 </script>
 <script src="logo.js"></script>
-<script src="js/site.js?v=2026122002"></script>
-<script src="alatekka-arm/model.js?v=3"></script>
-<script src="alatekka-arm/kinematics.js?v=3"></script>
-<script src="alatekka-arm/decal.js?v=3"></script>
-<script src="alatekka-arm/engine.js?v=3"></script>
-<script src="alatekka-arm/hero.js?v=3"></script>
-<script src="alatekka-arm/viewer.js?v=3"></script>
+<script src="js/site.js?v=2026122601"></script>
+<script src="alatekka-arm/model.js?v=4"></script>
+<script src="alatekka-arm/kinematics.js?v=4"></script>
+<script src="alatekka-arm/decal.js?v=4"></script>
+<script src="alatekka-arm/engine.js?v=4"></script>
+<script src="alatekka-arm/hero.js?v=4"></script>
+<script src="alatekka-arm/viewer.js?v=4"></script>
 </body>
 </html>

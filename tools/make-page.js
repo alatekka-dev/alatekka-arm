@@ -1,12 +1,13 @@
 const fs=require('fs'),path=require('path');const e=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
 const t=(ar,en,tag='span',at='')=>`<${tag}${at?' '+at:''} data-en="${e(en)}">${ar}</${tag}>`;
-const D='alatekka-arm/',V='3';
-const clip=(f,ar,en,ar2,en2,cls='')=>`<figure class="clip ${cls}"><video src="${D}${f}.mp4" poster="${D}${f}.jpg" muted loop playsinline preload="none" width="1280" height="720" aria-label="${ar}"></video><figcaption>${t(ar,en,'b')}${t(ar2,en2)}</figcaption></figure>`;
+const D='alatekka-arm/',V='4';
+const clip=(f,ar,en,ar2,en2,cls='')=>`<figure class="clip ${cls}"><video src="/media/arm-${f}.mp4?v=${V}" poster="${D}${f}.jpg?v=${V}" muted loop playsinline preload="none" width="1280" height="720" aria-label="${ar}"></video><figcaption>${t(ar,en,'b')}${t(ar2,en2)}</figcaption></figure>`;
 const row=(a,ae,b,be)=>`<tr>${t(a,ae,'th','scope="row"')}${t(b,be,'td')}</tr>`;
 const qa=(q,qe,a,ae)=>`<details>${t(q,qe,'summary')}${t(a,ae,'p')}</details>`;
 const sl=(id,ar,en,lo,hi,v)=>`<label for="s_${id}">${t(ar,en)}<output id="v_${id}" class="num"></output><input id="s_${id}" type="range" min="${lo}" max="${hi}" value="${v}" step="1" dir="ltr"></label>`;
 const title='ALATEKKA ARM: ذراع روبوت ترى وتمسك | على تكّة',ten='ALATEKKA ARM: a robot arm that sees and grips | Alatekka';
 const desc='تصميم ومحاكاة ذراع روبوت بخمسة محاور تُطبع ثلاثياً. حرّكها بنفسك من المتصفح، وشاهد كيف تُجمّع وتلتقط الأشياء.',den='Design and simulation of a 3D-printable five-axis robot arm. Move it yourself in the browser and watch how it goes together and picks things up.';
+const U='https://alatekka.com/alatekka-arm';
 const html=`<!doctype html>
 <html lang="ar" dir="rtl">
 <head><base href="/">
@@ -15,16 +16,21 @@ const html=`<!doctype html>
 <title data-en="${e(ten)}">${title}</title>
 <meta name="description" content="${e(desc)}" data-en="${e(den)}">
 <link rel="canonical" href="https://alatekka.com/alatekka-arm">
+<link rel="alternate" hreflang="ar" href="https://alatekka.com/alatekka-arm">
+<link rel="alternate" hreflang="en" href="https://alatekka.com/en/alatekka-arm">
+<link rel="alternate" hreflang="x-default" href="https://alatekka.com/alatekka-arm">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="على تكّة — Alatekka">
 <meta property="og:locale" content="ar_SA" data-en="en_US">
-<meta property="og:url" content="https://alatekka.com/alatekka-arm">
+<meta property="og:url" content="https://alatekka.com/alatekka-arm" data-en="https://alatekka.com/en/alatekka-arm">
 <meta property="og:title" content="${e(title)}" data-en="${e(ten)}">
 <meta property="og:description" content="${e(desc)}" data-en="${e(den)}">
 <meta property="og:image" content="https://alatekka.com/${D}og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${e(title)}" data-en="${e(ten)}">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":U+"#webpage",url:U,name:title,description:desc,inLanguage:"ar",isPartOf:{"@id":"https://alatekka.com/#website"},primaryImageOfPage:{"@type":"ImageObject",url:"https://alatekka.com/"+D+"og.jpg",width:1200,height:630},breadcrumb:{"@id":U+"#breadcrumb"}},{"@type":"BreadcrumbList","@id":U+"#breadcrumb",itemListElement:[["على تكّة","https://alatekka.com/"],["المشاريع","https://alatekka.com/projects"],["ALATEKKA ARM",U]].map(([name,item],i)=>({"@type":"ListItem",position:i+1,name,item}))}]})}</script>
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0a0d14">
 <link rel="stylesheet" href="fonts/fonts.css">
@@ -221,7 +227,7 @@ var GITHUB_URL = 'https://github.com/alatekka-dev/alatekka-arm';
  var io=new IntersectionObserver(function(l){l.forEach(function(e){if(e.isIntersecting){var p=e.target.play();if(p)p.catch(function(){e.target.controls=true;});}else e.target.pause();});},{threshold:.35});v.forEach(function(x){io.observe(x);});})();
 </script>
 <script src="logo.js"></script>
-<script src="js/site.js?v=2026122002"></script>
+<script src="js/site.js?v=2026122601"></script>
 <script src="${D}model.js?v=${V}"></script>
 <script src="${D}kinematics.js?v=${V}"></script>
 <script src="${D}decal.js?v=${V}"></script>
@@ -231,4 +237,5 @@ var GITHUB_URL = 'https://github.com/alatekka-dev/alatekka-arm';
 </body>
 </html>
 `;
-fs.writeFileSync(path.join(__dirname,'..','alatekka-arm.html'),html);console.log(html.length);
+// node make-page.js [مجلد الصفحة]
+fs.writeFileSync(path.join(process.argv[2]||path.join(__dirname,'..'),'alatekka-arm.html'),html);console.log(html.length);
