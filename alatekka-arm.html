@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><base href="/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="ALATEKKA ARM: a robot arm that sees and grips | Alatekka">ALATEKKA ARM: ذراع روبوت ترى وتمسك | على تكّة</title>
+<meta name="description" content="تصميم ومحاكاة ذراع روبوت بخمسة محاور تُطبع ثلاثياً. حرّكها بنفسك من المتصفح، وشاهد كيف تُجمّع وتلتقط الأشياء." data-en="Design and simulation of a 3D-printable five-axis robot arm. Move it yourself in the browser and watch how it goes together and picks things up.">
+<link rel="canonical" href="https://alatekka.com/alatekka-arm">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="على تكّة — Alatekka">
+<meta property="og:locale" content="ar_SA" data-en="en_US">
+<meta property="og:url" content="https://alatekka.com/alatekka-arm">
+<meta property="og:title" content="ALATEKKA ARM: ذراع روبوت ترى وتمسك | على تكّة" data-en="ALATEKKA ARM: a robot arm that sees and grips | Alatekka">
+<meta property="og:description" content="تصميم ومحاكاة ذراع روبوت بخمسة محاور تُطبع ثلاثياً. حرّكها بنفسك من المتصفح، وشاهد كيف تُجمّع وتلتقط الأشياء." data-en="Design and simulation of a 3D-printable five-axis robot arm. Move it yourself in the browser and watch how it goes together and picks things up.">
+<meta property="og:image" content="https://alatekka.com/alatekka-arm/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0a0d14">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/base.css?v=2026112902">
+<style>
+  [hidden] { display:none !important; }
+  .x-hero { position:relative; overflow:hidden; min-height:min(calc(100svh - 70px),860px); display:flex; border-bottom:1px solid var(--line); background:radial-gradient(60% 70% at 28% 55%,#10283a 0%,#0b1420 48%,var(--bg) 100%); }
+  html[dir=ltr] .x-hero { background:radial-gradient(60% 70% at 72% 55%,#10283a 0%,#0b1420 48%,var(--bg) 100%); }
+  .x-hero.still { background:linear-gradient(rgba(10,13,20,.72),rgba(10,13,20,.72)),url(alatekka-arm/og.jpg) center/cover; }
+  #heroCv { position:absolute; inset:0; width:100%; height:100%; opacity:0; transition:opacity 1.2s; pointer-events:none; }
+  .x-hero.live #heroCv { opacity:1; }
+  .x-hero.still #heroCv { display:none; }
+  .x-hero::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(to left,rgba(10,13,20,.86) 0,rgba(10,13,20,.72) 34%,transparent 56%); }
+  html[dir=ltr] .x-hero::after { background:linear-gradient(to right,rgba(10,13,20,.86) 0,rgba(10,13,20,.72) 34%,transparent 56%); }
+  .x-in { z-index:1; position:relative; width:100%; display:flex; flex-direction:column; padding-top:26px; padding-bottom:56px; }
+  .x-crumb { font-size:13.5px; color:var(--sub); }
+  .x-crumb a { color:var(--accent); }
+  .x-copy { margin-block:auto; max-width:540px; }
+  .x-copy h1 { font-family:Arial,"Helvetica Neue",Roboto,sans-serif; font-weight:900; font-size:clamp(46px,6.6vw,92px); line-height:.95; letter-spacing:-.02em; margin:0 0 20px; }
+  .x-copy h1 bdi { display:inline-block; direction:ltr; }
+  .x-copy h1 em { font-style:normal; color:var(--accent); display:block; }
+  html[dir=rtl] .x-copy h1 bdi { text-align:right; }
+  .x-tag { font-size:clamp(20px,2vw,26px); font-weight:700; margin:0 0 10px; }
+  .x-lead { color:#b9c6da; font-size:17px; margin:0 0 24px; max-width:52ch; }
+  .x-state { color:var(--warn); font-size:14.5px; margin:22px 0 0; }
+  .x-cta { display:flex; flex-wrap:wrap; gap:10px; }
+  .x-cta .ghost { background:rgba(10,13,20,.6); }
+  #heroPause { z-index:1; position:absolute; bottom:18px; inset-inline-end:18px; width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:rgba(10,13,20,.7); color:var(--text); cursor:pointer; display:grid; place-items:center; }
+  #heroPause i { width:12px; height:14px; border-inline:4px solid currentColor; }
+  #heroPause.off i { width:0; height:0; border:0; border-block:8px solid transparent; border-left:13px solid currentColor; margin-left:3px; }
+  section.x { padding:72px 0; }
+  section.x h2 { font-size:clamp(27px,3.6vw,44px); line-height:1.25; margin:0 0 8px; }
+  .x-hint { color:var(--sub); margin:0 0 20px; max-width:68ch; }
+  #tryBox { display:grid; grid-template-columns:minmax(0,1fr) 320px; border:1px solid var(--line); border-radius:22px; overflow:hidden; background:var(--bg2); }
+  #tryView { position:relative; min-height:540px; }
+  #tryCv { position:absolute; inset:0; width:100%; height:100%; cursor:grab; touch-action:pan-y; outline-offset:-3px; }
+  #tryCv:active { cursor:grabbing; }
+  #tryMsg { position:absolute; bottom:12px; inset-inline:14px; margin:0; text-align:center; font-size:14px; color:var(--sub); pointer-events:none; }
+  #tryMsg.stop { color:var(--warn); font-weight:700; }
+  #tryPanel { padding:18px; border-inline-start:1px solid var(--line); background:var(--card); display:flex; flex-direction:column; gap:14px; }
+  .poses { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .poses .btn { justify-content:center; font-family:inherit; font-size:14.5px; padding:11px 10px; color:var(--text); }
+  .poses .pri { grid-column:1/-1; color:var(--on-accent); }
+  .poses .btn:disabled { opacity:.45; cursor:default; transform:none; }
+  #tryPanel label { display:grid; grid-template-columns:1fr auto; font-size:14.5px; }
+  #tryPanel output { color:var(--accent); }
+  #tryPanel input { grid-column:1/-1; width:100%; height:28px; margin:0; accent-color:var(--accent); }
+  .clips { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:22px 16px; }
+  .clip { margin:0; grid-column:span 2; }
+  .clip.w6 { grid-column:1/-1; }
+  .clip.w6 b { font-size:21px; }
+  .clip video { width:100%; height:auto; aspect-ratio:16/9; display:block; border-radius:14px; background:var(--bg2); }
+  .clip b { display:block; margin-top:10px; font-size:17px; }
+  .clip span { color:var(--sub); font-size:14.5px; }
+  .two { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:44px; align-items:start; }
+  table { width:100%; border-collapse:collapse; font-size:15.5px; }
+  th,td { text-align:start; padding:11px 0; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-weight:400; color:var(--sub); width:44%; padding-inline-end:14px; }
+  .lim { margin:0; padding-inline-start:20px; color:var(--sub); }
+  .lim li { margin-bottom:9px; }
+  .faq details { border-bottom:1px solid var(--line); padding:14px 0; }
+  .faq summary { cursor:pointer; font-weight:700; font-size:16.5px; }
+  .faq p { color:var(--sub); margin:8px 0 0; max-width:72ch; }
+  a:focus-visible,button:focus-visible,summary:focus-visible,#tryCv:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  @media (max-width:900px) {
+    .two { grid-template-columns:minmax(0,1fr); }
+    .x-hero,html[dir=ltr] .x-hero { min-height:0; background:radial-gradient(90% 42% at 50% 26%,#10283a 0%,#0b1420 60%,var(--bg) 100%); }
+    .x-hero::after,html[dir=ltr] .x-hero::after { background:linear-gradient(transparent min(46svh,410px),rgba(10,13,20,.82) min(58svh,520px)); }
+    .x-in { padding-bottom:84px; }
+    .x-copy { margin-block:min(48svh,430px) 0; max-width:none; }
+    .x-copy h1 { font-size:clamp(44px,13vw,76px); margin-bottom:14px; }
+    #tryBox { grid-template-columns:minmax(0,1fr); }
+    #tryView { min-height:0; height:min(400px,56vh); }
+    #tryPanel { border-inline-start:0; border-top:1px solid var(--line); }
+    .clip { grid-column:span 3; }
+    footer { padding-bottom:120px; }
+  }
+  @media (max-width:600px) { .clip { grid-column:1/-1; } section.x { padding:44px 0; } }
+</style>
+</head>
+<body class="t-projects">
+<header id="hdr" data-active="projects" data-msg="مرحباً، عندي استفسار عن ALATEKKA ARM" data-msg-en="Hi, I have a question about ALATEKKA ARM"></header>
+<main>
+<div class="x-hero" id="hero">
+  <canvas id="heroCv" aria-hidden="true" data-model="alatekka-arm/arm.bin?v=3"></canvas>
+  <div class="wrap x-in">
+    <div class="x-crumb"><a href="/projects" data-en="Projects">المشاريع</a> / <span>ALATEKKA ARM</span></div>
+    <div class="x-copy">
+      <h1><bdi>ALATEKKA <em>ARM</em></bdi></h1>
+      <p class="x-tag" data-en="A robot arm that sees things and picks them up">ذراع روبوت ترى الأشياء وتمسكها</p>
+      <p class="x-lead" data-en="Five axes and a gripper that adapts to what it holds. The whole body is designed for a home 3D printer.">خمسة محاور وقابض يتكيّف مع شكل ما يمسكه، وكل هيكلها مصمم ليُطبع على طابعة ثلاثية الأبعاد منزلية.</p>
+      <div class="x-cta">
+        <a class="btn pri" href="/alatekka-arm#try" data-en="Move the arm yourself">حرّك الذراع بنفسك</a>
+        <a class="btn ghost" id="yt" href="#" target="_blank" rel="noopener" hidden data-en="Full video on YouTube">الفيديو الكامل على يوتيوب</a>
+        <a class="btn ghost" id="gh" href="#" target="_blank" rel="noopener" hidden data-en="The project on GitHub">المشروع على GitHub</a>
+      </div>
+      <p class="x-state" data-en="This is a design and a computer simulation. The arm has not been built yet.">هذا تصميم ومحاكاة على الكمبيوتر. لم تُصنع الذراع في الواقع بعد.</p>
+    </div>
+  </div>
+  <button type="button" id="heroPause" hidden><i></i></button>
+</div>
+
+<section class="x" id="try"><div class="wrap">
+  <h2 data-en="Move the arm yourself">حرّك الذراع بنفسك</h2>
+  <p class="x-hint" data-en="Drag any joint. If a move would hit the table or the arm itself, it stops first, using the same calculation written in its firmware.">اسحب أي مفصل. إذا كانت الحركة ستصدم الطاولة أو جسم الذراع فستتوقف قبلها، بنفس الحساب المكتوب في برنامجها.</p>
+  <div id="tryBox" data-model="alatekka-arm/arm.bin?v=3">
+    <div id="tryView"><canvas id="tryCv" tabindex="0" role="img" aria-label="مجسم الذراع ثلاثي الأبعاد. استعمل الأسهم لتدوير المشهد"></canvas><p id="tryMsg" role="status" aria-live="polite"></p></div>
+    <div id="tryPanel">
+      <div class="poses">
+        <button type="button" class="btn pri" data-pose="pick" data-en="Pick up the cube">التقط المكعب وانقله</button>
+        <button type="button" class="btn ghost" data-pose="[60,70,40,0,25,84]" data-en="Reach out">مدّ الذراع</button>
+        <button type="button" class="btn ghost" data-pose="home" data-en="Start position">وضع البداية</button>
+      </div>
+      <label for="s_base"><span data-en="Base">القاعدة</span><output id="v_base" class="num"></output><input id="s_base" type="range" min="-170" max="170" value="0" step="1" dir="ltr"></label>
+      <label for="s_shoulder"><span data-en="Shoulder">الكتف</span><output id="v_shoulder" class="num"></output><input id="s_shoulder" type="range" min="0" max="180" value="125" step="1" dir="ltr"></label>
+      <label for="s_elbow"><span data-en="Elbow">الكوع</span><output id="v_elbow" class="num"></output><input id="s_elbow" type="range" min="-125" max="125" value="95" step="1" dir="ltr"></label>
+      <label for="s_roll"><span data-en="Wrist roll">دوران المعصم</span><output id="v_roll" class="num"></output><input id="s_roll" type="range" min="-170" max="170" value="0" step="1" dir="ltr"></label>
+      <label for="s_tilt"><span data-en="Wrist tilt">ميل المعصم</span><output id="v_tilt" class="num"></output><input id="s_tilt" type="range" min="-95" max="95" value="-20" step="1" dir="ltr"></label>
+      <label for="s_grip"><span data-en="Gripper opening">فتحة القابض</span><output id="v_grip" class="num"></output><input id="s_grip" type="range" min="0" max="84" value="60" step="1" dir="ltr"></label>
+    </div>
+  </div>
+</div></section>
+
+<section class="x" id="build"><div class="wrap">
+  <h2 data-en="From the printer to the arm">من الطابعة إلى الذراع</h2>
+  <p class="x-hint" data-en="Every scene here is drawn from the design files themselves.">كل مشهد هنا مرسوم من ملفات التصميم نفسها.</p>
+  <div class="clips">
+    <figure class="clip w6"><video src="alatekka-arm/build.mp4" poster="alatekka-arm/build.jpg" muted loop playsinline preload="none" width="1280" height="720" aria-label="التجميع"></video><figcaption><b data-en="Assembly">التجميع</b><span data-en="From the base to the gripper, part by part.">من القاعدة إلى القابض، قطعة بعد قطعة.</span></figcaption></figure>
+    <figure class="clip "><video src="alatekka-arm/print.mp4" poster="alatekka-arm/print.jpg" muted loop playsinline preload="none" width="1280" height="720" aria-label="الطباعة"></video><figcaption><b data-en="Printing">الطباعة</b><span data-en="13 print plates and about 2.4 kg of PETG.">13 لوحة طباعة، ونحو 2.4 كجم من PETG.</span></figcaption></figure>
+    <figure class="clip "><video src="alatekka-arm/gearbox.mp4" poster="alatekka-arm/gearbox.jpg" muted loop playsinline preload="none" width="1280" height="720" aria-label="علبة التروس"></video><figcaption><b data-en="The gearbox">علبة التروس</b><span data-en="Printed cycloidal gears slow the motor 39 times in the big joints and 19 times in the wrist.">تروس سيكلويدية مطبوعة تبطئ المحرك 39 مرة في المفاصل الكبيرة، و19 مرة في المعصم.</span></figcaption></figure>
+    <figure class="clip "><video src="alatekka-arm/apart.mp4" poster="alatekka-arm/apart.jpg" muted loop playsinline preload="none" width="1280" height="720" aria-label="التفكيك"></video><figcaption><b data-en="Taken apart">التفكيك</b><span data-en="The parts in their places, from base to fingers.">القطع في أماكنها، من القاعدة إلى الأصابع.</span></figcaption></figure>
+  </div>
+</div></section>
+
+<section class="x" id="work"><div class="wrap">
+  <h2 data-en="It sees, then it grips">ترى ثم تمسك</h2>
+  <p class="x-hint" data-en="A phone above the table locates objects and follows your hand, and the arm takes its orders from it.">هاتف فوق الطاولة يحدد مكان الأشياء ويتابع حركة اليد، ثم تأخذ الذراع أوامرها منه.</p>
+  <div class="clips">
+    <figure class="clip w6"><video src="alatekka-arm/vision.mp4" poster="alatekka-arm/vision.jpg" muted loop playsinline preload="none" width="1280" height="720" aria-label="الكاميرا تتابع اليد"></video><figcaption><b data-en="The camera follows your hand">الكاميرا تتابع اليد</b><span data-en="An illustration of how it works.">مشهد توضيحي لفكرة العمل.</span></figcaption></figure>
+    <figure class="clip "><video src="alatekka-arm/tower.mp4" poster="alatekka-arm/tower.jpg" muted loop playsinline preload="none" width="1280" height="720" aria-label="بناء برج"></video><figcaption><b data-en="Building a tower">بناء برج</b><span data-en="It picks up the pieces and stacks them.">تلتقط القطع وتضع بعضها فوق بعض.</span></figcaption></figure>
+    <figure class="clip "><video src="alatekka-arm/grip.mp4" poster="alatekka-arm/grip.jpg" muted loop playsinline preload="none" width="1280" height="720" aria-label="القابض"></video><figcaption><b data-en="The gripper">القابض</b><span data-en="Two soft pads and an opening of up to 84 mm.">وسادتان لينتان، وفتحة تصل إلى 84 مم.</span></figcaption></figure>
+    <figure class="clip "><video src="alatekka-arm/selfcal.mp4" poster="alatekka-arm/selfcal.jpg" muted loop playsinline preload="none" width="1280" height="720" aria-label="المعايرة الذاتية"></video><figcaption><b data-en="Self-calibration">المعايرة الذاتية</b><span data-en="A sensor behind each joint motor tells the arm its angles.">حساس خلف محرك كل مفصل يعرّف الذراع بزواياها.</span></figcaption></figure>
+  </div>
+</div></section>
+
+<section class="x" id="specs"><div class="wrap two">
+  <div>
+    <h2 data-en="Specifications">المواصفات</h2>
+    <p class="x-hint" data-en="Calculated figures, not measured on a real arm.">أرقام محسوبة، ولم تُقس على ذراع حقيقية.</p>
+    <table><tbody>
+      <tr><th scope="row" data-en="Axes">المحاور</th><td data-en="5 axes and a gripper">5 محاور وقابض</td></tr>
+      <tr><th scope="row" data-en="Reach">الوصول</th><td data-en="About 50 cm from the centre of the base">نحو 50 سم من وسط القاعدة</td></tr>
+      <tr><th scope="row" data-en="Suggested load">الحمل المقترح</th><td data-en="300 g at full reach, 500 g near the base">300 جم على أقصى امتداد، و500 جم قرب القاعدة</td></tr>
+      <tr><th scope="row" data-en="Motors">المحركات</th><td data-en="6 NEMA 17 and NEMA 14 motors">6 محركات NEMA 17 وNEMA 14</td></tr>
+      <tr><th scope="row" data-en="Controller">المتحكم</th><td data-en="ESP32 with TMC2209 drivers">ESP32 مع سواقات TMC2209</td></tr>
+      <tr><th scope="row" data-en="Sensors">الحساسات</th><td data-en="5 AS5600 angle sensors and 3 MPU6050 motion sensors">5 حساسات زاوية AS5600 و3 حساسات حركة MPU6050</td></tr>
+      <tr><th scope="row" data-en="Power">التغذية</th><td data-en="24 V with an emergency stop">24 فولت مع زر طوارئ</td></tr>
+    </tbody></table>
+  </div>
+  <div>
+    <h2 data-en="What has been tested?">ما الذي جُرّب؟</h2>
+    <p class="x-hint" data-en="In simulation only:">في المحاكاة فقط:</p>
+    <ul class="lim">
+      <li data-en="285 of 288 grasps worked, with tilted, slippery and off-centre objects.">نجح الإمساك في 285 من 288 محاولة، بأجسام مائلة أو ملساء أو بعيدة عن الوسط.</li>
+      <li data-en="About 325,000 poses were checked and no collision got past the protection.">فُحصت نحو 325 ألف وضعية، ولم يفلت من منع الاصطدام أي تصادم.</li>
+    </ul>
+    <h2 style="margin-top:28px" data-en="Its limits">حدودها</h2>
+    <ul class="lim">
+      <li data-en="It cannot pick up things thinner than 3 mm from the table.">الأشياء الأرق من 3 مم على الطاولة لا تلتقطها.</li>
+      <li data-en="If the power goes out, the gripper loosens and the arm may drop.">إذا انقطعت الكهرباء يرتخي القابض وقد تهبط الذراع.</li>
+      <li data-en="The turret and wrist bracket are the weakest parts and could break if printed badly.">البرج وحامل المعصم أضعف قطعتين، وقد تنكسران إذا كانت الطباعة سيئة.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="x faq" id="faq"><div class="wrap">
+  <h2 data-en="Questions">أسئلة شائعة</h2>
+  <details><summary data-en="Is this a real arm?">هل هذه ذراع حقيقية؟</summary><p data-en="Not yet. Everything you see is a design and a computer simulation. Its parts have not been printed or assembled.">ليس بعد. كل ما تراه تصميم ومحاكاة على الكمبيوتر، ولم تُطبع قطعها ولم تُركّب.</p></details>
+  <details><summary data-en="What would it cost to build?">كم تكلّف لو صُنعت؟</summary><p data-en="About 2,000 to 2,300 SAR for parts delivered to Saudi Arabia. This is an estimate from December 2026 prices, without the printer or the ESP32 board.">نحو 2000 إلى 2300 ريال للقطع مع التوصيل إلى السعودية. هذا تقدير من أسعار ديسمبر 2026، ولا يشمل الطابعة ولا لوحة ESP32.</p></details>
+  <details><summary data-en="Are the print files available?">هل ملفات الطباعة متاحة؟</summary><p data-en="Not now, because the design has not been tried yet.">ليست متاحة الآن، لأن التصميم لم يُجرّب بعد.</p></details>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <div class="brand"><span class="footLogo" style="width:30px;height:30px;display:block"></span><span>© 2026 <span data-en="Alatekka">على تكّة</span></span></div>
+  <nav><a href="/" data-en="Home">الرئيسية</a><a href="/projects" data-en="Projects">المشاريع</a><a href="/privacy" data-en="Privacy">الخصوصية</a><a href="mailto:support@alatekka.com" data-en="Contact">تواصل</a></nav>
+</div></footer>
+<script>
+// ضع هنا رابط الفيديو بعد نشره على يوتيوب، فيظهر الزر وحده
+var YOUTUBE_URL = '';
+var GITHUB_URL = 'https://github.com/alatekka-dev/alatekka-arm';
+(function(){var a=document.getElementById('yt');if(YOUTUBE_URL){a.href=YOUTUBE_URL;a.hidden=false;}var g=document.getElementById('gh');if(GITHUB_URL){g.href=GITHUB_URL;g.hidden=false;}
+ var calm=matchMedia('(prefers-reduced-motion: reduce)').matches,v=[].slice.call(document.querySelectorAll('video'));
+ if(calm){v.forEach(function(x){x.controls=true;});return;}
+ var io=new IntersectionObserver(function(l){l.forEach(function(e){if(e.isIntersecting){var p=e.target.play();if(p)p.catch(function(){e.target.controls=true;});}else e.target.pause();});},{threshold:.35});v.forEach(function(x){io.observe(x);});})();
+</script>
+<script src="logo.js"></script>
+<script src="js/site.js?v=2026122002"></script>
+<script src="alatekka-arm/model.js?v=3"></script>
+<script src="alatekka-arm/kinematics.js?v=3"></script>
+<script src="alatekka-arm/decal.js?v=3"></script>
+<script src="alatekka-arm/engine.js?v=3"></script>
+<script src="alatekka-arm/hero.js?v=3"></script>
+<script src="alatekka-arm/viewer.js?v=3"></script>
+</body>
+</html>
